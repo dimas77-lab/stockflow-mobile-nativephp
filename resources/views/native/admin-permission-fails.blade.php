@@ -44,8 +44,8 @@
                             </native:row>
                             <native:text class="text-xs text-theme-on-surface-variant">{{ $fail['user']['name'] ?? $fail['users_id'] ?? '-' }} · {{ $fail['hits'] ?? 0 }} hits · {{ $this->date($fail['created_at'] ?? null) }}</native:text>
                             <native:row class="w-full gap-2">
-                                <native:button label="Detail" variant="secondary" size="sm" @press="showFail({{ $fail['id'] }})" />
-                                <native:button label="Hapus" variant="destructive" size="sm" @press="destroy({{ $fail['id'] }})" />
+                                <native:button label="Detail" variant="secondary" size="sm" @press="showFail('{{ $fail['id'] }}')" />
+                                <native:button label="Hapus" variant="destructive" size="sm" @press="destroy('{{ $fail['id'] }}')" />
                             </native:row>
                         </native:column>
                     @endforeach

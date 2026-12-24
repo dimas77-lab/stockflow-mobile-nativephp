@@ -48,8 +48,8 @@
                             @endif
                             <native:text class="text-xs text-theme-on-surface-variant">Slug: {{ $role['slug'] ?? '-' }}</native:text>
                             <native:row class="w-full gap-2">
-                                <native:button label="Ubah" variant="secondary" size="sm" @press="editRole({{ $role['id'] }})" />
-                                <native:button label="Hapus" variant="destructive" size="sm" @press="destroy({{ $role['id'] }})" />
+                                <native:button label="Ubah" variant="secondary" size="sm" @press="editRole('{{ $role['id'] }}')" />
+                                <native:button label="Hapus" variant="destructive" size="sm" @press="destroy('{{ $role['id'] }}')" />
                             </native:row>
                         </native:column>
                     @endforeach

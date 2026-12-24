@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Validator;
 
 class AdminUserForm extends StockflowScreen
 {
-    public ?int $userId = null;
+    public ?string $userId = null;
 
     public string $name = '';
 
@@ -34,7 +34,7 @@ class AdminUserForm extends StockflowScreen
 
         $id = $this->param('user');
         if ($id !== null && $id !== '') {
-            $this->userId = (int) $id;
+            $this->userId = (string) $id;
             $this->loadUser();
         }
     }

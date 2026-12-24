@@ -54,7 +54,7 @@ class AdminPermissionFails extends StockflowScreen
         }
     }
 
-    public function showFail(int $permissionFail): void
+    public function showFail(string $permissionFail): void
     {
         $this->handle($this->apiGet('/admin/permission-fails/'.$permissionFail), function ($result) {
             $this->selectedFail = $result->data['data'] ?? $result->data;
@@ -68,10 +68,10 @@ class AdminPermissionFails extends StockflowScreen
         $this->selectedFail = [];
     }
 
-    public function destroy(int $permissionFail): void
+    public function destroy(string $permissionFail): void
     {
         $this->handle($this->apiDelete('/admin/permission-fails/'.$permissionFail), function () {
-            if (($this->selectedFail['id'] ?? null) == $permissionFail) {
+            if ((string) ($this->selectedFail['id'] ?? '') === $permissionFail) {
                 $this->selectedFail = [];
             }
 

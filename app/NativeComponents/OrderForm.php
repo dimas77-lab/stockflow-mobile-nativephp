@@ -8,7 +8,7 @@ class OrderForm extends StockflowScreen
 {
     public const MAX_ITEMS = 5;
 
-    public ?int $orderId = null;
+    public ?string $orderId = null;
 
     public int $itemCount = 1;
 
@@ -48,7 +48,7 @@ class OrderForm extends StockflowScreen
 
         $id = $this->param('order');
         if ($id !== null && $id !== '') {
-            $this->orderId = (int) $id;
+            $this->orderId = (string) $id;
             $this->loadOrder();
         }
     }

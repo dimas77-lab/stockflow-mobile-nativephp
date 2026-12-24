@@ -34,7 +34,7 @@
                             <native:text class="text-xs text-theme-on-surface-variant">{{ $user['email'] ?? '' }} · {{ $user['role']['name'] ?? '-' }}</native:text>
                             <native:row class="w-full gap-2">
                                 <native:button label="Ubah" variant="secondary" size="sm" @navigate="'/admin/users/' . $user['id'] . '/edit'" />
-                                <native:button label="Nonaktifkan" variant="destructive" size="sm" @press="deactivate({{ $user['id'] }})" />
+                                <native:button label="Nonaktifkan" variant="destructive" size="sm" @press="deactivate('{{ $user['id'] }}')" />
                             </native:row>
                         </native:column>
                     @endforeach

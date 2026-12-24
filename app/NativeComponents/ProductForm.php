@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Validator;
 
 class ProductForm extends StockflowScreen
 {
-    public ?int $productId = null;
+    public ?string $productId = null;
 
     public string $name = '';
 
@@ -30,7 +30,7 @@ class ProductForm extends StockflowScreen
 
         $id = $this->param('product');
         if ($id !== null && $id !== '') {
-            $this->productId = (int) $id;
+            $this->productId = (string) $id;
             $this->loadProduct();
         }
     }

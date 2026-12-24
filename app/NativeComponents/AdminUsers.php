@@ -52,7 +52,7 @@ class AdminUsers extends StockflowScreen
         }
     }
 
-    public function deactivate(int $user): void
+    public function deactivate(string $user): void
     {
         $this->handle($this->apiDelete('/admin/users/'.$user), function () {
             $this->notice = 'User dinonaktifkan.';

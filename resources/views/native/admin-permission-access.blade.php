@@ -50,12 +50,12 @@
                             <native:text class="text-sm font-bold text-theme-on-surface" :max-lines="1">{{ $item['permission_access_name'] ?? '-' }}</native:text>
                             <native:text class="text-xs text-theme-on-surface-variant">{{ $item['permission_access_full_route_name'] ?? '' }}</native:text>
                             <native:row class="w-full gap-2">
-                                <native:button label="Toggle Role" variant="secondary" size="sm" @press="toggleRole({{ $item['id'] }})" />
-                                <native:button label="Toggle User" variant="secondary" size="sm" @press="toggleUser({{ $item['id'] }})" />
+                                <native:button label="Toggle Role" variant="secondary" size="sm" @press="toggleRole('{{ $item['id'] }}')" />
+                                <native:button label="Toggle User" variant="secondary" size="sm" @press="toggleUser('{{ $item['id'] }}')" />
                             </native:row>
                             <native:row class="w-full gap-2">
-                                <native:button label="Ubah" variant="ghost" size="sm" @press="editItem({{ $item['id'] }})" />
-                                <native:button label="Hapus" variant="destructive" size="sm" @press="destroy({{ $item['id'] }})" />
+                                <native:button label="Ubah" variant="ghost" size="sm" @press="editItem('{{ $item['id'] }}')" />
+                                <native:button label="Hapus" variant="destructive" size="sm" @press="destroy('{{ $item['id'] }}')" />
                             </native:row>
                         </native:column>
                     @endforeach

@@ -14,7 +14,7 @@ class AdminPermissionAccess extends StockflowScreen
 
     public array $items = [];
 
-    public ?int $editingId = null;
+    public ?string $editingId = null;
 
     public string $permissionName = '';
 
@@ -96,11 +96,11 @@ class AdminPermissionAccess extends StockflowScreen
         });
     }
 
-    public function editItem(int $permissionAccess): void
+    public function editItem(string $permissionAccess): void
     {
         $this->handle($this->apiGet('/admin/permission-access/'.$permissionAccess), function ($result) {
             $data = $result->data['data'] ?? $result->data;
-            $this->editingId = (int) ($data['id'] ?? $permissionAccess);
+            $this->editingId = (string) ($data['id'] ?? $permissionAccess);
             $this->permissionName = (string) ($data['permission_access_name'] ?? '');
             $this->parentId = (string) ($data['parent_permission_accesses_id'] ?? '');
             $this->submitAction = '';
@@ -155,7 +155,7 @@ class AdminPermissionAccess extends StockflowScreen
         $this->saving = false;
     }
 
-    public function destroy(int $permissionAccess): void
+    public function destroy(string $permissionAccess): void
     {
         $this->handle($this->apiDelete('/admin/permission-access/'.$permissionAccess), function () {
             if ($this->editingId === $permissionAccess) {
@@ -167,7 +167,7 @@ class AdminPermissionAccess extends StockflowScreen
         });
     }
 
-    public function toggleRole(int $permissionAccess): void
+    public function toggleRole(string $permissionAccess): void
     {
         $roleId = $this->roleIds[$this->selectedRole] ?? null;
 
@@ -185,7 +185,7 @@ class AdminPermissionAccess extends StockflowScreen
         });
     }
 
-    public function toggleUser(int $permissionAccess): void
+    public function toggleUser(string $permissionAccess): void
     {
         $userId = $this->userIds[$this->selectedUser] ?? null;
 

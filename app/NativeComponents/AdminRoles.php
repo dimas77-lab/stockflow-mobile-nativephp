@@ -14,7 +14,7 @@ class AdminRoles extends StockflowScreen
 
     public array $roles = [];
 
-    public ?int $editingRoleId = null;
+    public ?string $editingRoleId = null;
 
     public string $roleName = '';
 
@@ -69,11 +69,11 @@ class AdminRoles extends StockflowScreen
         $this->isSuperAdmin = ! $this->isSuperAdmin;
     }
 
-    public function editRole(int $role): void
+    public function editRole(string $role): void
     {
         $this->handle($this->apiGet('/admin/roles/'.$role), function ($result) {
             $data = $result->data['data'] ?? $result->data;
-            $this->editingRoleId = (int) ($data['id'] ?? $role);
+            $this->editingRoleId = (string) ($data['id'] ?? $role);
             $this->roleName = (string) ($data['name'] ?? '');
             $this->roleDescription = (string) ($data['description'] ?? '');
             $this->isSuperAdmin = (bool) ($data['is_super_admin'] ?? false);
@@ -128,7 +128,7 @@ class AdminRoles extends StockflowScreen
         $this->saving = false;
     }
 
-    public function destroy(int $role): void
+    public function destroy(string $role): void
     {
         $this->handle($this->apiDelete('/admin/roles/'.$role), function () {
             if ($this->editingRoleId === $role) {
