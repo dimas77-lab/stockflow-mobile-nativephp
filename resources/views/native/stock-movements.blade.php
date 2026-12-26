@@ -1,5 +1,5 @@
 <native:refreshable @refresh="refresh" class="w-full bg-theme-background">
-    <native:column class="w-full gap-3 p-4 safe-area">
+    <native:column class="w-full gap-3 p-4">
         <native:text class="text-xl font-bold text-theme-on-background">Pergerakan Stok</native:text>
 
         <native:bare-text-input placeholder="Cari produk atau referensi..." leading-icon="search" native:model.debounce.300ms="search" />

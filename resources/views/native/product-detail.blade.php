@@ -1,5 +1,5 @@
 <native:refreshable @refresh="load" class="w-full bg-theme-background">
-    <native:column class="w-full gap-4 p-4 safe-area">
+    <native:column class="w-full gap-4 p-4">
         @if ($error !== '')
             <native:column class="w-full p-3 rounded-xl bg-red-100">
                 <native:text class="text-sm font-medium text-red-900">{{ $error }}</native:text>

@@ -1,4 +1,4 @@
-<native:column class="w-full h-full gap-4 p-4 bg-theme-background safe-area">
+<native:column class="w-full h-full gap-4 p-4 bg-theme-background">
     @if ($error !== '')
         <native:column class="w-full p-3 rounded-xl bg-red-100 gap-2">
             <native:text class="text-sm font-medium text-red-900">{{ $error }}</native:text>

@@ -32,7 +32,8 @@ class Notifications extends StockflowScreen
 
         $this->handle($this->apiGet('/notifications'), function ($result) {
             $this->notifications = $result->items();
-            $this->unreadCount = (int) ($result->value('unread_count') ?? 0);
+            $paginator = is_array($result->data['data'] ?? null) ? $result->data['data'] : [];
+            $this->unreadCount = (int) ($paginator['unread_count'] ?? $result->value('unread_count') ?? 0);
         });
 
         $this->loading = false;

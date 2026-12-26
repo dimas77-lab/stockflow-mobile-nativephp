@@ -84,14 +84,18 @@ final readonly class ApiResult
     public function errorSummary(): string
     {
         if ($this->errors !== []) {
-            $first = reset($this->errors);
+            $first = array_values($this->errors)[0] ?? null;
 
             if (is_array($first)) {
-                $first = reset($first);
+                $first = array_values($first)[0] ?? null;
             }
 
             if (is_string($first) && $first !== '') {
-                return $this->message !== '' ? "{$this->message} ({$first})" : $first;
+                if ($this->message === '' || str_contains($this->message, $first)) {
+                    return $this->message !== '' ? $this->message : $first;
+                }
+
+                return "{$this->message} ({$first})";
             }
         }
 

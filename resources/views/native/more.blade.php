@@ -1,5 +1,5 @@
 <native:scroll-view fill class="bg-theme-background">
-    <native:column class="w-full gap-4 p-4 safe-area">
+    <native:column class="w-full gap-4 p-4">
         <native:column class="w-full gap-2 p-4 rounded-xl bg-theme-surface border border-theme-outline">
             <native:row class="w-full items-center justify-between">
                 <native:column class="gap-1">

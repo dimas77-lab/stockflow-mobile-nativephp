@@ -37,9 +37,24 @@ class Dashboard extends StockflowScreen
             $totalOrders = (int) array_sum(array_map('intval', $statuses));
 
             $this->cards = [
-                ['label' => 'Penjualan Hari Ini', 'value' => $this->money($data['today_sales'] ?? 0), 'icon' => 'chart'],
-                ['label' => 'Total Order', 'value' => number_format($totalOrders, 0, ',', '.'), 'icon' => 'orders'],
-                ['label' => 'Stok Menipis', 'value' => number_format(count($this->listOf($data['low_stock_products'] ?? [])), 0, ',', '.'), 'icon' => 'products'],
+                [
+                    'label' => 'Penjualan Hari Ini',
+                    'value' => $this->money($data['today_sales'] ?? 0),
+                    'icon' => 'chart',
+                    'caption' => 'Total omzet order selesai hari ini',
+                ],
+                [
+                    'label' => 'Total Order',
+                    'value' => number_format($totalOrders, 0, ',', '.'),
+                    'icon' => 'orders',
+                    'caption' => 'Semua order yang tercatat',
+                ],
+                [
+                    'label' => 'Stok Menipis',
+                    'value' => number_format(count($this->listOf($data['low_stock_products'] ?? [])), 0, ',', '.'),
+                    'icon' => 'products',
+                    'caption' => 'Produk di bawah / sama dengan minimum',
+                ],
             ];
 
             $this->orderStatuses = array_slice($statuses, 0, 6, true);

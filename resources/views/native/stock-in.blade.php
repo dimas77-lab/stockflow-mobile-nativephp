@@ -1,5 +1,5 @@
 <native:scroll-view fill class="bg-theme-background">
-    <native:column class="w-full gap-4 p-4 safe-area">
+    <native:column class="w-full gap-4 p-4">
         <native:column class="w-full p-4 gap-1 rounded-xl bg-theme-surface border border-theme-outline">
             <native:text class="text-xs font-semibold text-theme-on-surface-variant">PRODUK</native:text>
             <native:text class="text-lg font-bold text-theme-on-surface">{{ $productData['name'] ?? 'Memuat...' }}</native:text>

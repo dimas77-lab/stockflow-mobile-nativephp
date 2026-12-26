@@ -14,12 +14,13 @@ class StockflowStackLayout extends NativeLayout
         return NavBar::make()
             ->title($screen->navTitle())
             ->back()
-            ->backgroundColor('#1D4ED8')
+            ->backgroundColor('#18181B')
             ->textColor('#FFFFFF');
     }
 
     public function tabBar(NativeComponent $screen): ?TabBar
     {
+        // The sticky bottom menu comes from StockflowTabsLayout::hideOnPush(false).
         return null;
     }
 }

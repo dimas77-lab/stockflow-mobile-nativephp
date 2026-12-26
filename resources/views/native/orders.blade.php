@@ -1,6 +1,6 @@
 <native:column class="w-full h-full bg-theme-background">
     <native:refreshable @refresh="refresh" class="w-full">
-        <native:column class="w-full gap-3 p-4 safe-area">
+        <native:column class="w-full gap-3 p-4">
             <native:row class="w-full items-center justify-between">
                 <native:text class="text-xl font-bold text-theme-on-background">Order</native:text>
                 <native:button label="Buat Order" icon="add" size="sm" @navigate="'/orders/create'" />

@@ -1,5 +1,5 @@
 <native:refreshable @refresh="refresh" class="w-full bg-theme-background">
-    <native:column class="w-full gap-4 p-4 safe-area">
+    <native:column class="w-full gap-4 p-4">
         @if ($error !== '')
             <native:column class="w-full p-3 rounded-xl bg-red-100">
                 <native:text class="text-sm font-medium text-red-900">{{ $error }}</native:text>
@@ -13,9 +13,9 @@
                 <native:text class="text-sm text-theme-on-surface-variant">Memuat ringkasan...</native:text>
             </native:column>
         @else
-            <native:column class="w-full gap-2">
-                <native:text class="text-xl font-bold text-theme-on-background">Ringkasan</native:text>
-                <native:text class="text-xs text-theme-on-surface-variant">Halo{{ ! empty($currentUser['name']) ? ', '.$currentUser['name'] : '' }} · {{ $this->api()->host() }}</native:text>
+            <native:column class="w-full gap-1">
+                <native:text class="text-2xl font-bold text-theme-on-background">Dashboard</native:text>
+                <native:text class="text-xs text-theme-on-surface-variant">Ringkasan penjualan, stok, dan order hari ini · {{ $this->api()->host() }}</native:text>
             </native:column>
 
             <native:column class="w-full gap-3">
@@ -23,9 +23,12 @@
                     <native:column class="w-full p-4 gap-1 rounded-xl bg-theme-surface border border-theme-outline">
                         <native:row class="w-full items-center justify-between">
                             <native:text class="text-xs font-semibold text-theme-on-surface-variant">{{ $card['label'] }}</native:text>
-                            <native:icon name="{{ $card['icon'] }}" :size="18" class="text-theme-primary" />
+                            <native:icon name="{{ $card['icon'] }}" :size="18" class="text-theme-on-surface-variant" />
                         </native:row>
                         <native:text class="text-2xl font-bold text-theme-on-surface">{{ $card['value'] }}</native:text>
+                        @if (! empty($card['caption']))
+                            <native:text class="text-xs text-theme-on-surface-variant">{{ $card['caption'] }}</native:text>
+                        @endif
                     </native:column>
                 @endforeach
             </native:column>

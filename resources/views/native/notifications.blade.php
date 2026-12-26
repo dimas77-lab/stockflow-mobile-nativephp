@@ -1,5 +1,5 @@
 <native:refreshable @refresh="refresh" class="w-full bg-theme-background">
-    <native:column class="w-full gap-3 p-4 safe-area">
+    <native:column class="w-full gap-3 p-4">
         <native:row class="w-full items-center justify-between">
             <native:text class="text-xl font-bold text-theme-on-background">Notifikasi</native:text>
             @if ($unreadCount > 0)
